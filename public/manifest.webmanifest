@@ -1,0 +1,12 @@
+{
+  "name": "字くらべ",
+  "short_name": "字くらべ",
+  "description": "日本語の制作文を6つのOFL書体で見くらべる。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2ebdd",
+  "theme_color": "#24364b",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
