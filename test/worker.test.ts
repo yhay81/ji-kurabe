@@ -25,10 +25,22 @@ const eventRequest = (
 });
 
 beforeAll(async () => {
+  const script = "export default { fetch() { return new Response('test') } }";
   miniflare = new Miniflare({
-    d1Databases: { DB: "ji-kurabe-test" },
-    modules: true,
-    script: "export default { fetch() { return new Response('test') } }",
+    workers: [
+      {
+        config: {
+          name: "ji-kurabe-test",
+          compatibilityDate: "2026-07-29",
+          manifest: {
+            mainModule: "index.mjs",
+            modulesRoot: process.cwd(),
+            modules: { "index.mjs": { type: "esm", contents: script } },
+          },
+          env: { DB: { type: "d1", id: "ji-kurabe-test" } },
+        },
+      },
+    ],
   });
   const database = await miniflare.getD1Database("DB");
   const migration = await readFile(pathOf("../migrations/0001_product.sql"), "utf8");
